@@ -1,0 +1,6 @@
+export function read<T>(key: string, fallback: T): T { try { const value = localStorage.getItem(key); return value ? JSON.parse(value) : fallback; } catch { return fallback; } }
+export function save(key: string, value: unknown) { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* Storage may be disabled. */ } }
+let dbPromise: Promise<IDBDatabase> | undefined;
+function db() { return dbPromise ??= new Promise((resolve, reject) => { const req = indexedDB.open('little-moments', 1); req.onupgradeneeded = () => req.result.createObjectStore('files'); req.onsuccess = () => resolve(req.result); req.onerror = () => reject(req.error); }); }
+export async function putFile(key: string, value: unknown) { const database = await db(); return new Promise<void>((resolve,reject) => { const tx=database.transaction('files','readwrite'); tx.objectStore('files').put(value,key); tx.oncomplete=()=>resolve(); tx.onerror=()=>reject(tx.error); }); }
+export async function getFile<T>(key: string): Promise<T | undefined> { const database = await db(); return new Promise((resolve,reject)=> { const req=database.transaction('files').objectStore('files').get(key); req.onsuccess=()=>resolve(req.result); req.onerror=()=>reject(req.error); }); }
