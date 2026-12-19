@@ -78,8 +78,8 @@ export default function SpotifyEmbed({ url, focusRunning, auto, muted, online }:
 
   return <div className="spotify-embed">
     <div ref={host} className={online && status !== 'error' ? 'spotify-frame' : 'spotify-frame unavailable'} />
-    {!online ? <p className="music-message" role="status">You’re offline. Your timer is still here — try your uploaded music below.</p>
-      : status === 'error' ? <div className="music-message" role="status">Spotify couldn’t load this time. Check the link or try local audio. <button className="text-button" onClick={() => setRetry(n => n + 1)}>Try again</button></div>
+    {!online ? <p className="music-message" role="status">You’re offline. Your timer is still here. Spotify will reconnect when you’re back online.</p>
+      : status === 'error' ? <div className="music-message" role="status">Spotify couldn’t load this time. Check your connection and playlist link, then try again. <button className="text-button" onClick={() => setRetry(n => n + 1)}>Try again</button></div>
         : status === 'loading' ? <p className="music-message" role="status">Getting your Spotify player ready…</p> : null}
     {playHint && <p className="music-message" role="status">If the music hasn’t started, tap Play in the Spotify player once. Your browser may need that first click.</p>}
   </div>;

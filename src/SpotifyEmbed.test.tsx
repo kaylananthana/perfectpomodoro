@@ -79,8 +79,8 @@ describe('Spotify controller integration', () => {
   });
 });
 
-describe('music panel persistence and favorites', () => {
-  const props = { volume: .5, setVolume: vi.fn(), muted: false, onBreak: false, duck: true, focusRunning: false };
+describe('music panel persistence', () => {
+  const props = { muted: false, focusRunning: false };
   async function field(selector: string, value: string) {
     const element = container.querySelector<HTMLInputElement>(selector)!;
     await act(async () => {
@@ -95,21 +95,13 @@ describe('music panel persistence and favorites', () => {
     await act(async () => container.querySelector('form')!.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })));
     expect(container.textContent).toContain('Search links are just a starting point'); expect(createController).not.toHaveBeenCalled();
   });
-  it('saves a named favorite, restores it after remount, and switches it with one click', async () => {
+  it('restores the last loaded Spotify URL after remount', async () => {
     await act(async () => root.render(<MusicPlayer {...props} />));
-    await field('#spotify-url', url); await field('[aria-label="Favorite name"]', 'Quiet desk');
-    const saveButton = Array.from(container.querySelectorAll('button')).find(button => button.textContent?.includes('Save favorite'))!;
-    await act(async () => saveButton.click());
-    expect(JSON.parse(localStorage.getItem('moments-spotify-favorites')!)).toEqual([{ name: 'Quiet desk', url }]);
+    await field('#spotify-url', url);
+    await act(async () => container.querySelector('form')!.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })));
     expect(JSON.parse(localStorage.getItem('moments-spotify-url')!)).toBe(url);
     await act(async () => root.render(null));
     await act(async () => root.render(<MusicPlayer {...props} />));
     expect(container.querySelector<HTMLInputElement>('#spotify-url')!.value).toBe(url);
-    expect(container.querySelector('.favorite-chip')!.textContent).toContain('Quiet desk');
-    await field('#spotify-url', 'https://open.spotify.com/track/zyxwvutsrqponmlkjihgfe');
-    await act(async () => container.querySelector('form')!.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })));
-    await act(async () => container.querySelector<HTMLButtonElement>('.favorite-chip button')!.click());
-    expect(container.querySelector<HTMLInputElement>('#spotify-url')!.value).toBe(url);
-    expect(createController.mock.lastCall?.[1].uri).toBe('spotify:playlist:abcdefghijklmnopqrstuv');
   });
 });
