@@ -16,7 +16,7 @@ let createController: ReturnType<typeof vi.fn>;
 beforeEach(() => {
   vi.useFakeTimers();
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
-  localStorage.clear(); listeners = {};
+  localStorage.clear(); localStorage.setItem('moments-music-source', JSON.stringify('spotify')); listeners = {};
   controller = { resume: vi.fn(), pause: vi.fn(), destroy: vi.fn(), addListener: vi.fn((name, listener) => { listeners[name] = listener; }) };
   createController = vi.fn((_element, _options, callback) => callback(controller));
   vi.mocked(loadSpotifyAPI).mockResolvedValue({ createController } as SpotifyAPI);

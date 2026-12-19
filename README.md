@@ -46,3 +46,14 @@ Every focus session begins with a five-minute prep countdown. Press Start prep t
 Focus and Break use number fields instead of dropdowns (25–60 minutes and 5–10 minutes). Values commit on blur or Enter and clamp to the allowed range; blank input restores the previous value.
 
 Choose the fourth companion, Sprout, in Settings. It stays an intact egg during prep, develops cracks as focus progresses, and gradually reveals a chick near the end. It is fully hatched during the following break. Reset or the next focus prep starts a fresh egg. Hatch progress comes directly from elapsed focus time, so pausing also pauses the hatch and backgrounding preserves its accuracy.
+
+
+## Persistent local music
+
+The Music panel offers Local music and Spotify. Local uploads, track metadata, saved folder handles, and excluded folder paths are stored under `music-library-v2` in IndexedDB. The first supported upload calls `navigator.storage.persist()`. A denial is informational: files still save, but the browser can evict best-effort storage. Keep your originals; clearing site data removes the library. The selected track, shuffle preference, volume, and music source restore from localStorage. Reload restores the selected track paused unless an active focus session requests playback.
+
+In supporting Chromium browsers on HTTPS or localhost, Choose music folder requests read-only access. Its handle is saved in IndexedDB. On reload the app checks permission and recursively rescans the folder without prompting. If permission needs renewal, Reconnect music folder requests it only from a user click. Safari/Firefox and other browsers without `showDirectoryPicker` use IndexedDB uploads instead. Folder tracks are references, not copied audio; the displayed total includes their file sizes. Browser/OS permissions and moved or deleted source files can require reconnection or rescanning.
+
+Remove track deletes the uploaded copy from the saved library, or excludes a folder path from subsequent scans. Clear library removes saved audio and folder linkage. Neither operation deletes the user's original files. Changing folders resets exclusions. Unsupported files, quota failures, permission problems, and playback/codec errors display inline. Local playback supports play/pause, next, shuffle, volume, and the same optional focus/break sync as Spotify.
+
+Local music tests cover restoring tracks/preferences, first-upload persistence requests, quota failure without losing existing tracks, unsupported files, folder permission/reconnection, rescanning, removal, and clearing. File System Access permissions are mocked for automated tests; granting a real folder requires the browser picker.
