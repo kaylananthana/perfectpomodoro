@@ -41,7 +41,7 @@ The headline rotates through 16 original focus quotes and 8 break reminders, fol
 
 ## Prep and hatchable companion
 
-Every focus session begins with a five-minute prep countdown. Press Start prep to begin; at zero, the focus countdown starts automatically even when auto-start-next-session is off. Prep supports pause/resume and Reset. Skip during prep goes directly to focus without incrementing session count. Spotify timer sync waits until focus actually starts. The prep deadline is timestamp-based; a background callback arriving late subtracts that elapsed time from focus.
+Each full cycle begins with one five-minute prep countdown. Intermediate focus sessions go directly from break to focus, without prep. After the final break, a new cycle begins with prep. Pausing, resetting a focus timer, or changing its duration does not reintroduce prep. The configured number of focus sessions is counted from the start of the current cycle, independently of the saved lifetime count. Press Start prep to begin; at zero, the focus countdown starts automatically even when auto-start-next-session is off. Prep supports pause/resume and Reset. Skip during prep goes directly to focus without incrementing session count. Spotify timer sync waits until focus actually starts. The prep deadline is timestamp-based; a background callback arriving late subtracts that elapsed time from focus.
 
 Focus and Break use number fields instead of dropdowns (25–60 minutes and 5–10 minutes). Values commit on blur or Enter and clamp to the allowed range; blank input restores the previous value.
 
